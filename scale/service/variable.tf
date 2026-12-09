@@ -4,5 +4,12 @@ variable "cluster_arn" {
 variable "name" {
   type = string
 }
-
-variable "load_balancer_arn" {}
+variable "vpc_id" {}
+variable "port" {}
+variable "lb_listener_arn" {}
+variable "subnet_ids" {
+  type = list(string)
+}
+variable "security_group_name" {
+  
+}

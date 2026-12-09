@@ -7,9 +7,10 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
   security_group_id = aws_security_group.load_balancer.id
 
   cidr_ipv4   = "0.0.0.0/0"
+  ## IP Range e.g from 3000 -8080 
   from_port   = var.lb_port
+  to_port     =var.lb_port
   ip_protocol = "tcp"
-  to_port     = 80
 }
 
 resource "aws_vpc_security_group_egress_rule" "all" {

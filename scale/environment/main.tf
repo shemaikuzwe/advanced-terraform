@@ -23,3 +23,14 @@ module "cluster" {
   security_group_name = module.network.private_security_group_name
   lb_port = 4566
 }
+
+module "service" {
+  source = "../service"
+  cluster_arn = module.cluster.cluster_arn
+  lb_listener_arn = module.cluster.lb_lister_arn
+  name = "${var.name}-service"
+  vpc_id = module.network.vpc_id
+  port = 3000
+  subnet_ids = module.network.private_subnets
+  security_group_name = module.network.private_security_group_name
+}
