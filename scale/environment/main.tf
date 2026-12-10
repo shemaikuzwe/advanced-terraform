@@ -39,12 +39,12 @@ module "service" {
   subnet_ids          = module.network.private_subnets
   security_group_id = module.network.private_security_group
   configs = {
-    ORIGIN        = "http://${module.cluster.cf_domain_name}"
+    ORIGIN        = "https://${module.cluster.cf_domain_name}"
     DB_SECRET_ARN = module.database.db_secret_arn
     DB_HOST       = module.database.db_host
     DB_PORT       = tostring(module.database.db_port)
     DB_NAME       = module.database.db_name
-    S3_ENDPOINT   = module.s3_bucket.s3_bucket_bucket_domain_name
+    S3_ENDPOINT = "https://s3.${data.aws_region.current.region}.amazonaws.com"
     S3_BUCKET = module.s3_bucket.s3_bucket_id
   }
   secrets       = []

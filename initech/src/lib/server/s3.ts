@@ -14,7 +14,7 @@ function createClient(endpoint?: string) {
   return new S3Client({
     region,
     endpoint,
-    forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true' || Boolean(endpoint),
+    forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true',
     credentials:
       env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY
         ? { accessKeyId: env.S3_ACCESS_KEY_ID, secretAccessKey: env.S3_SECRET_ACCESS_KEY }

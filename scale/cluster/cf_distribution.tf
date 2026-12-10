@@ -1,5 +1,5 @@
 resource "aws_cloudfront_vpc_origin" "this" {
-  
+
   vpc_origin_endpoint_config {
     arn                    = aws_lb.this.arn
     http_port              = 80
@@ -34,7 +34,7 @@ resource "aws_cloudfront_distribution" "this" {
 
     forwarded_values {
       query_string = true
-
+      headers      = ["Accept"]
       cookies {
         forward = "all"
       }

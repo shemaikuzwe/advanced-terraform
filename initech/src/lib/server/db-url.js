@@ -27,5 +27,5 @@ export async function resolveDatabaseUrl(env) {
   const dbname = secret.dbname ?? env.DB_NAME;
 
 
-  return `postgres://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${host}:${port}/${dbname}`;
+  return `postgres://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${host}:${port}/${dbname}?sslmode=require`;
 }
