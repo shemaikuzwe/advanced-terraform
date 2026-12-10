@@ -1,6 +1,6 @@
-# output "cf_domain_name" {
-#   value = aws_cloudfront_distribution.this.domain_name
-# }
+output "cf_domain_name" {
+  value = aws_cloudfront_distribution.this.domain_name
+}
 output "cluster_arn" {
   value = module.ecs_cluster.arn
   type = string

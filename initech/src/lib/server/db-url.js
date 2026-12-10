@@ -20,11 +20,12 @@ export async function resolveDatabaseUrl(env) {
   const client = new SecretsManagerClient({ region: env.AWS_REGION ?? 'us-east-1' });
   const result = await client.send(new GetSecretValueCommand({ SecretId: env.DB_SECRET_ARN }));
   const secret = JSON.parse(result.SecretString ?? '{}');
-  const { username, password, host, port = 5432, dbname } = secret;
 
-  if (!username || !password || !host || !dbname) {
-    throw new Error('RDS secret is missing username, password, host or dbname');
-  }
+  const { username, password } = secret;
+  const host = secret.host ?? env.DB_HOST;
+  const port = secret.port ?? env.DB_PORT ?? 5432;
+  const dbname = secret.dbname ?? env.DB_NAME;
+
 
   return `postgres://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${host}:${port}/${dbname}`;
 }
