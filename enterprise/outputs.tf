@@ -6,6 +6,38 @@ output "cluster_name" {
 }
 
 
+
+output "vpc_id" {
+  value = module.staging.vpc_id
+}
+
+output "cf_domain_name" {
+  value = module.staging.cf_domain_name
+}
+
+output "repository_url" {
+  value = module.staging.repository_url
+}
+
+output "bucket_name" {
+  value = module.staging.bucket_name
+}
+output "bucket_endpoint" {
+  value = module.staging.bucket_endpoint
+}
+
+output "db_name" {
+  value = module.staging.db_name
+}
+
+output "db_host" {
+  value = module.staging.db_host
+}
+
+output "db_secret_arn" {
+  value = module.staging.db_secret_arn
+}
+
 data "aws_caller_identity" "current" {}
 
 locals {

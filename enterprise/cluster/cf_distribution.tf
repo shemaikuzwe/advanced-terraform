@@ -1,7 +1,11 @@
+data "aws_lb" "this" {
+  tags = {
+    "eks:eks-cluster-name" = module.eks.cluster_name
+  }
+}
 resource "aws_cloudfront_vpc_origin" "this" {
-
   vpc_origin_endpoint_config {
-    arn                    = aws_lb.this.arn
+    arn                    = data.aws_lb.this.arn
     http_port              = 80
     https_port             = 443
     name                   = "cluster-${var.name}"
@@ -18,7 +22,7 @@ resource "aws_cloudfront_distribution" "this" {
   enabled     = true
   price_class = "PriceClass_100" #cheapest
   origin {
-    domain_name = aws_lb.this.dns_name
+    domain_name = data.aws_lb.this.dns_name
     origin_id   = "cluster-${var.name}"
 
     vpc_origin_config {

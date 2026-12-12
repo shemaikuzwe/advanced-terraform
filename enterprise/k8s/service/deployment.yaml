@@ -19,10 +19,12 @@ spec:
     spec:
       containers:
         - name: initech
-          image: nginx:latest
+          image: 972011045540.dkr.ecr.us-east-1.amazonaws.com/initech-staging:latest
           ports:
-            - containerPort: 80
-          
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: initechv1
           resources:
             requests:
               cpu: 100m
