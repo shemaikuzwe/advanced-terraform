@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: initech
+  namespace: app
+  labels:
+    app: initech
+
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: initech
+  template:
+    metadata:
+      labels:
+        app: initech
+
+    spec:
+      containers:
+        - name: initech
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
