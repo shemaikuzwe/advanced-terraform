@@ -3,7 +3,7 @@ module "network" {
   name    = "network-${var.name}"
   azs     = slice(data.aws_availability_zones.available.names, 0, 2)
   db_port = var.db_port
-  cidr    = "10.0.0.0/16"
+  cidr    = var.vpc_cidr
 }
 module "database" {
   source                  = "../database"

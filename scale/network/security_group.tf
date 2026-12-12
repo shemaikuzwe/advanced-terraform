@@ -6,6 +6,9 @@ module "security_group_db" {
 
   name   = "${var.name}-db"
   vpc_id = module.vpc.vpc_id
+  
+  # allows 2+ modules to change the security group rules. current one and eks environment module
+  enable_exclusive_rules = false
   ingress_rules = {
     self-all = {
       ip_protocol                  = "-1"

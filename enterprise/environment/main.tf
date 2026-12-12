@@ -27,3 +27,14 @@ module "database" {
   database_subnet_name    = module.network.database_subnet_group_name
   database_security_group = module.network.database_security_group
 }
+
+resource "aws_security_group_rule" "db_from_app" {
+  type                     = "ingress"
+  description              = "App pods to postgres"
+  security_group_id        = module.network.database_security_group
+  source_security_group_id = module.cluster.cluster_security_group
+  protocol                 = "tcp"
+  from_port                = 5432
+  to_port                  = 5432
+  
+}

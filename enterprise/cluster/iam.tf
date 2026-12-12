@@ -24,13 +24,35 @@ data "aws_iam_policy_document" "app" {
 #     ]
 #   })
 # }
+data "aws_iam_policy_document" "app_pods_assume" {
+  statement {
+    actions = ["sts:AssumeRole", "sts:TagSession"]
 
-resource "aws_iam_policy" "app" {
-  name   = "${var.name}-app"
+    principals {
+      type        = "Service"
+      identifiers = ["pods.eks.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "app_pods" {
+  name               = "${var.name}-app-pods"
+  assume_role_policy = data.aws_iam_policy_document.app_pods_assume.json
+}
+
+resource "aws_iam_policy" "app_pods" {
+  name   = "${var.name}-app-pods"
   policy = data.aws_iam_policy_document.app.json
 }
 
-resource "aws_iam_role_policy_attachment" "app" {
-  role       = module.eks.node_iam_role_name
-  policy_arn = aws_iam_policy.app.arn
+resource "aws_iam_role_policy_attachment" "app_pods" {
+  role       = aws_iam_role.app_pods.name
+  policy_arn = aws_iam_policy.app_pods.arn
+}
+
+resource "aws_eks_pod_identity_association" "app" {
+  cluster_name    = module.eks.cluster_name
+  namespace       = "app"
+  service_account = "initech"
+  role_arn        = aws_iam_role.app_pods.arn
 }

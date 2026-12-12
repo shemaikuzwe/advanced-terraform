@@ -17,6 +17,7 @@ spec:
         app: initech
 
     spec:
+      serviceAccountName: initech
       containers:
         - name: initech
           image: 972011045540.dkr.ecr.us-east-1.amazonaws.com/initech-staging:latest
@@ -24,7 +25,7 @@ spec:
             - containerPort: 3000
           envFrom:
             - configMapRef:
-                name: initechv1
+                name: initechv3
           resources:
             requests:
               cpu: 100m
