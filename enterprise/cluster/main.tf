@@ -17,16 +17,16 @@ module "eks" {
     enabled    = true
     node_pools = ["general-purpose"]
   }
-
   # localstack only
-  eks_managed_node_groups = {
-    default = {
-      min_size       = 1
-      max_size       = 2
-      desired_size   = 1
-      instance_types = ["t3.medium"]
-    }
-  }
+  # eks_managed_node_groups = {
+  #   default = {
+  #     min_size       = 1
+  #     max_size       = 2
+  #     desired_size   = 1
+  #     instance_types = ["t3.medium"]
+  #   }
+  # }
+  additional_security_group_ids = var.security_group_ids
   
   vpc_id     = var.vpc_id
   subnet_ids = var.private_subnets

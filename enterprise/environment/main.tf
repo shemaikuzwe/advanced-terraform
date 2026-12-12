@@ -1,13 +1,29 @@
 module "network" {
   source  = "../../scale/network"
-  db_port = 4566
   name    = var.name
   azs     = slice(data.aws_availability_zones.azs.names, 0, 2)
 }
 
 module "cluster" {
-  source          = "../cluster"
-  name            = "${var.name}-cluster"
-  private_subnets = module.network.private_subnets
-  vpc_id          = module.network.vpc_id
+  source             = "../cluster"
+  name               = "${var.name}-cluster"
+  private_subnets    = module.network.private_subnets
+  vpc_id             = module.network.vpc_id
+  security_group_ids = [module.network.private_security_group]
+  db_secret_arn      = module.database.db_secret_arn
+  s3_bucket_arn      = module.s3_bucket.s3_bucket_arn
+}
+
+
+module "ecr" {
+  source = "../../scale/ecr"
+  name   = var.name
+}
+
+module "database" {
+  source                  = "../../scale/database"
+  name                    = "${var.name}-database"
+  db_name                 = replace(var.name, "-", "")
+  database_subnet_name    = module.network.database_subnet_group_name
+  database_security_group = module.network.database_security_group
 }

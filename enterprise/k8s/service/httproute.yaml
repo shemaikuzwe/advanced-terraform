@@ -8,7 +8,6 @@ metadata:
 spec:
   parentRefs:
     - name: initech
-  hostnames:
 
   rules:
       - matches:

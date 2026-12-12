@@ -20,5 +20,5 @@ variable "database_subnet_name" {
 }
 variable "db_port" {
   type = number
-  default = 4532
+  default = 5432
 }
