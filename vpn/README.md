@@ -1,5 +1,9 @@
-# Tailscale Subnet Router on AWS
- 
+# Tailscale Bastion host on AWS
+
+
+### Creating tailscale token
+https://console.tailscale.com/admin/settings/keys
+
 Lets devs reach private IPs in the VPC (SSH, DBs, internal apps) straight from their laptops, with no bastion hop.
  
 ```

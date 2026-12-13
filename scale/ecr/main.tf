@@ -2,6 +2,7 @@ module "ecr" {
   source = "terraform-aws-modules/ecr/aws"
 
   repository_name = var.name
+  repository_force_delete = true
   repository_image_tag_mutability = "MUTABLE"
   repository_lifecycle_policy = jsonencode({
     rules = [

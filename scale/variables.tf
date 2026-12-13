@@ -1,0 +1,3 @@
+variable "ts_key" {
+  
+}

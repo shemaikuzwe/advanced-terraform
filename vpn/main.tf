@@ -16,7 +16,7 @@ module "bastion" {
   monitoring                  = true
   name                        = "${local.name}-bastion"
   subnet_id                   = module.network.private_subnets[0]
-  user_data = base64decode(templatefile("${path.module}/user-data.tpl", {
+  user_data_base64 = base64encode(templatefile("${path.module}/user-data.tpl", {
     ts_key   = var.ts_key
     vpc_cidr = "10.0.0.0/16"
   }))
