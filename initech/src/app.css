@@ -4,7 +4,7 @@
   --ink: #1c1b19;
   --muted: #6d685f;
   --line: #e3ded4;
-  --accent: #1d4ed8;
+  --accent: #1d4e;
   --accent-ink: #fff7f2;
   --radius: 12px;
   --shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 10px 30px rgb(0 0 0 / 4%);
@@ -135,7 +135,7 @@ p {
 }
 
 .button.primary:hover {
-  background: #1e40af;
+  background: #1e4;
 }
 
 .button.danger {

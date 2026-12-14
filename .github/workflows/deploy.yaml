@@ -7,7 +7,7 @@ on:
     
 permissions:
   id-token: write # lets the job request the OIDC token
-  contents: read
+  contents: write # lets the job push the image tag commit
 env:
   CLUSTER: initech-staging-cluster
   # SERVICE: initech-staging-service
