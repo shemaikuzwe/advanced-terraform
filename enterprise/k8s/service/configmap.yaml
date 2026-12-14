@@ -6,8 +6,8 @@ metadata:
 
 data:
   ORIGIN: https://d2ydgnu35u8w10.cloudfront.net
-  DB_SECRET_ARN: arn:aws:secretsmanager:us-east-1:972011045540:secret:rds!db-fe60de91-6145-4388-a35a-e7870671a884-h7QTKo
-  DB_HOST: initechstaging-332e70a7f99e6895ad20e79959.c85444q8or62.us-east-1.rds.amazonaws.com
+  DB_SECRET_ARN: arn:aws:secretsmanager:us-east-1:972011045540:secret:rds!db-af2bf5b8-f7fc-4f62-aa5d-c83737ca8e68-Aat0iV
+  DB_HOST: initechstaging-850f43196e28f45efbfcafc103.c85444q8or62.us-east-1.rds.amazonaws.com
   DB_PORT: "5432"
   DB_NAME: initechstaging
   S3_ENDPOINT: https://s3.us-east-1.amazonaws.com

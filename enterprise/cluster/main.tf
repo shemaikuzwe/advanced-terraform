@@ -27,7 +27,20 @@ module "eks" {
   #   }
   # }
   additional_security_group_ids = var.security_group_ids
-  
+
   vpc_id     = var.vpc_id
   subnet_ids = var.private_subnets
+  access_entries = {
+    deploy = {
+      principal_arn = var.deploy_role_arn
+      policy_associations = {
+        edit = {
+          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSEditPolicy"
+          access_scope = {
+            type       = "namespace"
+            namespaces = ["app"]
+          }
+      } }
+    }
+  }
 }

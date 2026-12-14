@@ -8,3 +8,6 @@ kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-bala
 ```bash
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 ```
+
+### 3. ArgoCD Installation 
+https://artifacthub.io/packages/helm/quench-argocd/argocd

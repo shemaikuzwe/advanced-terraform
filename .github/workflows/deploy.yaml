@@ -8,8 +8,8 @@ permissions:
   id-token: write # lets the job request the OIDC token
   contents: read
 env:
-    CLUSTER: initech-staging-cluster
-    SERVICE: initech-staging-service
+  CLUSTER: initech-staging-cluster
+  # SERVICE: initech-staging-service
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,11 +28,18 @@ jobs:
           tags: |
             ${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }}
             ${{ vars.ECR_REPOSITORY_URL }}:latest
-      - name: Redeploy service
+      # - name: Redeploy ECS service
+      #   run: |
+      #     aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment
+      #     aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+      # EKS
+      - name: Deploy to EKS
         run: |
-          aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment
-          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
-
+          aws eks update-kubeconfig --name "$CLUSTER" --region us-east-1
+          kubectl set image deployment/initech initech=${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }} -n app
+          kubectl rollout status deployment/initech -n app --timeout=5m
+          
+  # using commit sha on ecs
   # - name: Get current task definition
   #       run: |
   #         aws ecs describe-task-definition --task-definition "$SERVICE" \

@@ -12,6 +12,7 @@ module "cluster" {
   security_group_ids = [module.network.private_security_group]
   db_secret_arn      = module.database.db_secret_arn
   s3_bucket_arn      = module.s3_bucket.s3_bucket_arn
+  deploy_role_arn = module.github_oidc.role_arn
 }
 
 
@@ -28,6 +29,14 @@ module "database" {
   database_security_group = module.network.database_security_group
 }
 
+
+module "github_oidc" {
+  source = "../github_oidc"
+  cluster_arn = module.cluster.cluster_arn
+  github_repository_subject_claim = var.github_repository_subject_claim
+  name = var.name
+  repository_arn = module.ecr.repository_arn
+}
 resource "aws_security_group_rule" "db_from_app" {
   type                     = "ingress"
   description              = "App pods to postgres"
