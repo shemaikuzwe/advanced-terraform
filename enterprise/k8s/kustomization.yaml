@@ -2,14 +2,14 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: app
 resources:
-   - service/configmap.yaml
-   - service/deployment.yaml
-   - service/httproute.yaml
-   - service/service.yaml
-   - gateway.yaml
-   - gatewayClass.yaml
-   - serviceAccount.yaml
+- service/configmap.yaml
+- service/deployment.yaml
+- service/httproute.yaml
+- service/service.yaml
+- gateway.yaml
+- gatewayClass.yaml
+- serviceAccount.yaml
 
 images:
-  - name: 972011045540.dkr.ecr.us-east-1.amazonaws.com/initech-staging
-    newTag: latest # CI replaces this with the SHA
+- name: 972011045540.dkr.ecr.us-east-1.amazonaws.com/initech-staging
+  newTag: dff22f95417859f7fc56ad9d0c62a99b0560fcb7
