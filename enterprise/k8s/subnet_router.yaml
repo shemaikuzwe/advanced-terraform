@@ -1,0 +1,10 @@
+apiVersion: tailscale.com/v1alpha1
+kind: Connector
+metadata:
+  name: cluster-subnets
+spec:
+  hostnamePrefix: cluster-subnets
+  subnetRouter:
+    advertiseRoutes:
+      - "10.0.0.0/16"     # VPC / pod IPs (EKS VPC CNI)
+      - "172.20.0.0/16"  

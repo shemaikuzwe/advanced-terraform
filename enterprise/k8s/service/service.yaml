@@ -3,12 +3,16 @@ kind: Service
 metadata: 
   name: initech
   namespace: app
+  annotations:
+    tailscale.com/hostname: initech  #http://initech.tail8d08d8.ts.net
 
 spec:
+  type: LoadBalancer
+  loadBalancerClass: tailscale
   selector:
     app: initech
 
-  type: ClusterIP
+  # type: ClusterIP
   ports:
     - port: 80
       targetPort: 3000
