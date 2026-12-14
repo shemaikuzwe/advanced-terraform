@@ -37,6 +37,9 @@ output "db_host" {
 output "db_secret_arn" {
   value = module.staging.db_secret_arn
 }
+output "github_role_arn" {
+  value = module.staging.github_role_arn
+}
 
 data "aws_caller_identity" "current" {}
 

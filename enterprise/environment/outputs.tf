@@ -2,6 +2,9 @@ output "cluster_endpoint" {
   value = module.cluster.cluster_endpoint
 }
 
+output "github_role_arn" {
+  value = module.github_oidc.role_arn
+}
 output "cluster_name" {
   value = module.cluster.cluster_name
 }
