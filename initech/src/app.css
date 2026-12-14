@@ -4,7 +4,7 @@
   --ink: #1c1b19;
   --muted: #6d685f;
   --line: #e3ded4;
-  --accent: #b83d0f;
+  --accent: #1d4ed8;
   --accent-ink: #fff7f2;
   --radius: 12px;
   --shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 10px 30px rgb(0 0 0 / 4%);
@@ -136,7 +136,7 @@ p {
 }
 
 .button.primary:hover {
-  background: #a0350c;
+  background: #1e40af;
 }
 
 .button.danger {
@@ -310,7 +310,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 2px solid #f0c4b2;
+  outline: 2px solid #bfdbfe;
   outline-offset: 1px;
   border-color: var(--accent);
 }
