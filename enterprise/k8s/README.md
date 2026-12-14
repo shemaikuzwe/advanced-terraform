@@ -17,5 +17,21 @@ helm upgrade --install argocd oci://ghcr.io/quenchworks/charts/argocd \
   -n default \
   --set redis.primary.persistence.enabled=false
 ```
+![ArgoCDArch](argocd.png)
 
 Redis is only Argo CD's disposable cache, so persistence is disabled. Leaving it on creates a PVC with no storage class, which keeps `argocd-redis` Pending and makes every app fail with `failed to list refs: dial tcp <redis-ip>:6379: connect: connection refused`.
+
+
+### 4. Tailscale Operator
+
+```bash
+ helm repo add tailscale https://pkgs.tailscale.com/helmcharts
+helm repo update
+
+helm upgrade --install tailscale-operator tailscale/tailscale-operator \
+  --namespace tailscale --create-namespace \
+  --set-string oauth.clientId="<oauth_client-id>" \
+  --set-string oauth.clientSecret="<oauth_client-secret>" \
+  --set operatorConfig.hostname=initech-staging-operator \
+  --wait
+```
