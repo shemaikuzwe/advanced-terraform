@@ -11,3 +11,11 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/re
 
 ### 3. ArgoCD Installation 
 https://artifacthub.io/packages/helm/quench-argocd/argocd
+```bash
+helm upgrade --install argocd oci://ghcr.io/quenchworks/charts/argocd \
+  --version 1.3.2026121403 \
+  -n default \
+  --set redis.primary.persistence.enabled=false
+```
+
+Redis is only Argo CD's disposable cache, so persistence is disabled. Leaving it on creates a PVC with no storage class, which keeps `argocd-redis` Pending and makes every app fail with `failed to list refs: dial tcp <redis-ip>:6379: connect: connection refused`.
