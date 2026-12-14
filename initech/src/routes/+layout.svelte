@@ -5,6 +5,11 @@
   let { children }: LayoutProps = $props();
 </script>
 
+<svelte:head>
+  <title>Initech — Expense Ledger</title>
+  <meta name="description" content="Track expenses and attach receipt photos." />
+</svelte:head>
+
 <div class="shell">
   <header class="topbar">
     <a class="brand" href="/">
