@@ -22,3 +22,7 @@ output "bucket_name" {
 output "bucket_endpoint" {
   value = module.staging.bucket_endpoint
 }
+
+output "github_oidc_role_arn" {
+  value = module.staging.github_oidc_role_arn
+}

@@ -16,3 +16,6 @@ variable "ts_key" {
   description = "tailscale bastion host auth token"
   type = string
 }
+variable "github_repository" {
+  
+}

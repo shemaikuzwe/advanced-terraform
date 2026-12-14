@@ -1,7 +1,9 @@
 output "cf_domain_name" {
   value = module.cluster.cf_domain_name
 }
-
+output "github_oidc_role_arn" {
+  value = module.github_oidc.role_arn
+}
 output "vpc_id" {
   value = module.network.vpc_id
 }
