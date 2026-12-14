@@ -54,7 +54,7 @@ module "service" {
 module "github_oidc" {
   source            = "../github_oidc"
   name              = var.name
-  github_repository = var.github_repository
+  github_repository_subject_claim = var.github_repository_subject_claim
   repository_arn    = module.service_repo.repository_arn
   service_arn       = module.service.service_arn
 }

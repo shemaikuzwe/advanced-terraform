@@ -20,7 +20,7 @@ data "aws_iam_policy_document" "trust_policy" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.branch}"]
+      values   = [var.github_repository_subject_claim]
     }
   }
 }

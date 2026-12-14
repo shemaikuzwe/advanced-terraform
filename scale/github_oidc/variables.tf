@@ -1,5 +1,5 @@
 variable "name" {}
-variable "github_repository" {}
+variable "github_repository_subject_claim" {}
 variable "repository_arn" {}
 variable "service_arn" {}
 variable "branch" {
