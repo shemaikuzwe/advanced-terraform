@@ -32,3 +32,28 @@ jobs:
         run: |
           aws ecs update-service --cluster "$CLUSTER" --service "$SERVICE" --force-new-deployment
           aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE"
+
+  # - name: Get current task definition
+  #       run: |
+  #         aws ecs describe-task-definition --task-definition "$SERVICE" \
+  #           --query taskDefinition > task-definition.json
+  #     - name: Set new image
+  #       id: render
+  #       uses: aws-actions/amazon-ecs-render-task-definition@v1
+  #       with:
+  #         task-definition: task-definition.json
+  #         container-name: ${{ env.SERVICE }}
+  #         image: ${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }}
+  #     - name: Deploy
+  #       id: deploy
+  #       uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+  #       with:
+  #         task-definition: ${{ steps.render.outputs.task-definition }}
+  #         cluster: ${{ env.CLUSTER }}
+  #         service: ${{ env.SERVICE }}
+  #         wait-for-service-stability: true
+  #     - name: Fail if ECS rolled back
+  #       run: |
+  #         running=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" \
+  #           --query 'services[0].taskDefinition' --output text)
+  #         test "$running" = "${{ steps.deploy.outputs.task-definition-arn }}"
